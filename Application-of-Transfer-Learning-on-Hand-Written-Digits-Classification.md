@@ -44,6 +44,8 @@ While experiementing, we built one more model(lets call it second model), by int
 The loss function for our new model is Loss Function = L1λ1 − L2λ2 where L1 is the loss w.r.t to label classifier and L2 is w.r.t to Domain classifier.(λ)1 and (λ)2 are the respective parameters.
 Here lambda1 and lambda2 are selected experimentally. For our convince we keep both equal to 1 i.e. both are equidominant.
 ![](https://i.ibb.co/Bf8TWth/figure124.jpg")
+A basic representation of our first model
+
 
 # 4 Experiments
 ## 4.1 Experiment Settings
@@ -72,9 +74,6 @@ Humans appear to have mechanisms for deciding when to transfer information, sele
 
 ## 8 References
 [1] Lisa Torrey, and Jude Shavlik, “Transfer Learning,” in IEEE/WIC/ACM International Conference on Web Intelligence (WI); 2009.
-
 [2] Yaroslav Ganin, and Vitor Lempitsky, “Unsupervised Domain Adaptation by Backpropogation,” in 15th INTERNATIONAL CONFERENCE ON MALIGNANT LYMPHOMA.
-
 [3] Nitesh V Chawla, Kevin W Boyer, Lawrence O Hall, W Phillip Kegelmeyer, “Synthetic Minority Over Sampling Technique,” in Journal of Artificial Intelligence Research 16(2002) 321-357 .
-
 [4] Jason Yosinski,1 Jeff Clune,2 Yoshua Bengio,3 and Hod Lipson4, “How transferable of Features in Deep Neural Networks,” in NIPS’14 Proceedings of the 27th International Conference on Neural Information Processing Systems - Volume 2 Pages 3320-3328 .
