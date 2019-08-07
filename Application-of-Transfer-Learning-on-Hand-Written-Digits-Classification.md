@@ -23,5 +23,58 @@ Transfer learning is a machine learning method in which a model developed for a 
 
 This figure shows how transfer learning is done in neural networks. Here weights of high level ConvNets are freezed and backpropagation is not done in these layers.
 
+### 2.4 Domain Adaptation
+Domain adaptation provides an attractive option given that labeled data of similar nature but from a different domain (e.g. synthetic images) are available. As the training progresses, the approach promotes the emergence of “deep” features that are (i) discriminative for the main learning task on the source domain and (ii) invariant with respect to the shift between the domains. This adaptation behaviour can be achieved in almost any feed-forward model by augmenting it with few standard layers and a simple new gradient reversal layer. The resulting augmented architecture can be trained using standard backpropagation.
+![](https://miro.medium.com/max/2000/1*uDfooQ7EN9YdSRWM-PWeqw.png)
+    This figure shows how domain adaptation is done using a multi output model.
+
+3 Proposed Methodology
+Many deep neural networks trained on natural images exhibit a curious phenomenon in common: on the first layer they learn features similar to Gabor filters and color blobs. Such first-layer features appear not to specific to a particular dataset or task but are general in that they are applicable to many datasets and tasks. As finding these standard features on the first layer seems to occur regardless of the exact cost function and natural image dataset, we call these first-layer features general.
+In transfer learning we first train a base network on a base dataset and task, and then we repurpose the learned features, or transfer them, to a second target network to be trained on a target dataset and task. This process will tend to work if the features are general, that is, suitable to both base and target tasks, instead of being specific to the base task.
+As we have to recognize handwritten digits, so we used MNIST as source dataset to extract high level features which will be very similar to high level features of our target dataset.
+Since the target dataset is small, it is not a good idea to fine-tune the ConvNet due to the risk of overfitting.
+![](https://i.ibb.co/JvKPDBB/figure123.jpg)
+A basic representation of our first model
 
 
+Hence, we, first trained base ConvNet using MNIST dataset then removed the fully connected layers near the end of the pretrained base ConvNet. After training of the base model (pretrained model), we froze the weights and feed it to SVM for classification.Then, We trained our whole model with small target training data using ’rbf’ kernel. In this process only SVM get trained because weights of the ConvNet are frozen.
+
+
+While experiementing, we built one more model(lets call it second model), by introducing the concept of domain adaptation. Here we forced our ConvNet to learn features of digits’ shapes only, not color or size.For this purpose, we used a multi output model having two set of outputs, one for digit and other for domain classification. Here we have two domains, original MNIST samples and local handwritten digits. Since we want our model to not differentiate the different domains, so we tried to maximize our cost function with respect to domain classifier. And for that, we used gradient reversal technique.
+The loss function for our new model is Loss Function = L1λ1 − L2λ2 where L1 is the loss w.r.t to label classifier and L2 is w.r.t to Domain classifier.(λ)1 and (λ)2 are the respective parameters.
+Here lambda1 and lambda2 are selected experimentally. For our convince we keep both equal to 1 i.e. both are equidominant.
+![](https://i.ibb.co/Bf8TWth/figure124.jpg")
+
+# 4 Experiments
+## 4.1 Experiment Settings
+We built our model in keras( github link: https://github.com/prips47/CCC intern ) with following settings:
+1. First Model(By freezing weights of a pre-trained model)
+(a) Three Conv2D layers with two MaxPooling layers in between.
+(b) Three dense layer were inserted, followed by flattening.
+(c) Activation function that we used was relu in hidden layers and softmax function for output layer.
+(d) Loss function was categorical cross entropy and optimizer was adam.
+2. Second Model(Finetuning with Domain Adaptation)
+(a) Three Conv2D layers with two MaxPooling layers in between.
+(b) Three dense layer were inserted, followed by flattening.
+(c) Activation function that we used was relu in hidden layers and softmax function for output layer.
+(d) Loss function(L): L1 (λ)1-L2(λ)2, L1 and L2 are categorical cross entropy loss functions and(λ)1, (λ)2 are parameters. Adam optimizer was used for parameter updation.
+
+## 4.2 Dataset
+We have used classical mnist dataset(60,000 training and 10,000 testing samples) for building our pretrained model. We pre processed it by normalising the image vectors and reshaping it so that it can be feed to convolution network. We created our own dataset of 20 samples individually for training and testing on the new model. We recorded our digits and convert it into MNIST format by padding, cropping and normalizing the images.
+![](https://i.ibb.co/qWF3jK3/oursample.png)
+
+## 5 Conclusion
+In this paper, we present a newly configured model for Handwritten Digit Recognition using Transfer Learning with Domain Adaptation. We achieved accuracy close to 65 %. which can further be improved by using OverSampling Techniques like SMOTE[3] in domain classifier.
+
+## 6 Future Scopes
+As mentioned that we didn’t get very good accuracy from our first model and our second model is getting biased because of unbalanced dataset. One can extend these models by performing upsampling and apply various bias-reducing techniques. One can also use well sophisticated pretrained models from autokeras or ludwig.
+Humans appear to have mechanisms for deciding when to transfer information, selecting appropriate sources of knowledge, and determining the appropriate level of abstraction. It is not always clear how to make these decisions for a single machine learning algorithm, much less in general.
+
+## 8 References
+[1] Lisa Torrey, and Jude Shavlik, “Transfer Learning,” in IEEE/WIC/ACM International Conference on Web Intelligence (WI); 2009.
+
+[2] Yaroslav Ganin, and Vitor Lempitsky, “Unsupervised Domain Adaptation by Backpropogation,” in 15th INTERNATIONAL CONFERENCE ON MALIGNANT LYMPHOMA.
+
+[3] Nitesh V Chawla, Kevin W Boyer, Lawrence O Hall, W Phillip Kegelmeyer, “Synthetic Minority Over Sampling Technique,” in Journal of Artificial Intelligence Research 16(2002) 321-357 .
+
+[4] Jason Yosinski,1 Jeff Clune,2 Yoshua Bengio,3 and Hod Lipson4, “How transferable of Features in Deep Neural Networks,” in NIPS’14 Proceedings of the 27th International Conference on Neural Information Processing Systems - Volume 2 Pages 3320-3328 .
