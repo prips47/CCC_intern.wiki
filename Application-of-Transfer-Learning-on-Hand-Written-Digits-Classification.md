@@ -8,8 +8,20 @@ Machine learning and deep learning plays an important role in computer technolog
 ## 2 Background
 ### 2.1.1 Convolutional Neural Networks
 A convolutional neural network consists of an input and an output layer, as well as multiple hidden layers. The hidden layers of a CNN typically consist of a series of convolutional layers that convolve with a multiplication or other dot product. The activation function is commonly a RELU layer, and is subsequently followed by additional convolutions such as pooling layers, fully connected layers and normalization layers, referred to as hidden layers because their inputs and outputs are masked by the activation function and final convolution. The final convolution, in turn, often involves backpropagation in order to more accurately weight the end product. Mathematically, it is a sliding dot product or cross- correlation. This has significance for the indices in the matrix as it affects how weight is determined at a specific index point.
+![](https://i2.wp.com/sefiks.com/wp-content/uploads/2017/11/cnn-procedure.png?resize=560%2C9999&ssl=1)
 
 ### 2.2 SVM
 Support Vector Machine (SVM) is machine learning algorithm that analyzes data for classification and regression analysis. SVM is a supervised learning method that looks at data and sorts it into one of two categories. An SVM outputs a map of the sorted data with the margins between the two as far apart as possible. SVMs are used in text categorization, image classification, handwriting recognition and in the sciences. A support vector machine is also known as a support vector network (SVN). More formally, a support-vector machine constructs a hyperplane or set of hyperplanes in a high- or infinite-dimensional space, which can be used for classification, regression, or other tasks like outliers detection.
 Intuitively, a good separation is achieved by the hyperplane that has the largest distance to the nearest training-data point of any class (so-called functional margin), since in general the larger the margin, the lower the generalization error of the classifier.
+
+![](https://blog-c7ff.kxcdn.com/blog/wp-content/uploads/2017/02/Margin.png)
+
+### 2.3 Transfer Learning
+Transfer learning is a machine learning method in which a model developed for a particular task is reused as a model on another task. Transfer Learning differs from traditional Machine Learning as it is the use of pre-trained models that have been used for another task to kick start the development process on a new task or problem.
+
+![](https://paperswithcode.com/media/tasks/transfer-learning_ZXA3KXi.jpg)
+
+This figure shows how transfer learning is done in neural networks. Here weights of high level ConvNets are freezed and backpropagation is not done in these layers.
+
+
 
